@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Page</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #1e3c72);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.login-container {
+    width: 370px;
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 25px 45px rgba(0,0,0,0.4);
+    text-align: center;
+    color: white;
+    transition: 0.3s ease;
+}
+
+.login-container.shake {
+    animation: shake 0.4s;
+}
+
+@keyframes shake {
+    0% {transform: translateX(0);}
+    25% {transform: translateX(-5px);}
+    50% {transform: translateX(5px);}
+    75% {transform: translateX(-5px);}
+    100% {transform: translateX(0);}
+}
+
+.login-container h2 {
+    margin-bottom: 25px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px 12px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    font-size: 14px;
+}
+
+.input-group label {
+    position: absolute;
+    top: 14px;
+    left: 12px;
+    font-size: 14px;
+    color: #ddd;
+    pointer-events: none;
+    transition: 0.3s;
+}
+
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label {
+    top: -8px;
+    left: 8px;
+    font-size: 11px;
+    background: #203a43;
+    padding: 2px 6px;
+    border-radius: 6px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 14px;
+    cursor: pointer;
+    font-size: 13px;
+    color: #ccc;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 30px;
+    border: none;
+    background: linear-gradient(45deg, #00f5a0, #00d9f5);
+    color: #000;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0,217,245,0.4);
+}
+
+.error {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #ff4b2b;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-container" id="loginBox">
+    <h2>Welcome Back</h2>
+
+    <div class="input-group">
+        <input type="text" id="username" required placeholder=" ">
+        <label>Username</label>
+    </div>
+
+    <div class="input-group">
+        <input type="password" id="password" required placeholder=" ">
+        <label>Password</label>
+        <span class="toggle-password" onclick="togglePassword()">Show</span>
+    </div>
+
+    <button onclick="login()">Masuk</button>
+    <p class="error" id="error-msg"></p>
+</div>
+
+<script>
+function login() {
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+    let box = document.getElementById("loginBox");
+
+    if(user === "okta" && pass === "123") {
+        window.location.href = "biodata.html";
+    } else {
+        document.getElementById("error-msg").innerText = "Username atau Password salah!";
+        box.classList.add("shake");
+        setTimeout(() => box.classList.remove("shake"), 400);
+    }
+}
+
+function togglePassword() {
+    let passField = document.getElementById("password");
+    if(passField.type === "password") {
+        passField.type = "text";
+    } else {
+        passField.type = "password";
+    }
+}
+</script>
+
+</body>
+</html>
